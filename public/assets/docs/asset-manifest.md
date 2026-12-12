@@ -1,173 +1,75 @@
 # 3D Asset Manifest - 资产清单
 
-> 本文件记录所有已下载和计划下载的3D资产信息。
-> 最后更新：2026-12-11
+> 单一事实源: tools/asset-library.json (机器可读)
+> 验证命令: python tools/sync_assets.py verify
+> 最后更新: 2026-12-12
 
-## 资产来源平台概览
+## 当前状态总览
 
-| 平台 | 网址 | 授权协议 | 商业使用 | 需注册 | 下载格式 |
-|------|------|----------|----------|--------|----------|
-| Poly Haven | https://polyhaven.com | CC0 | ✅ 允许 | ❌ 不需要 | GLB, GLTF, FBX, OBJ, BLEND |
-| Quaternius | https://quaternius.com | QAL v1.0 | ✅ 允许 | ❌ 不需要 | FBX, OBJ, GLTF, BLEND |
-| Sketchfab | https://sketchfab.com | CC BY / CC0（逐项） | ✅ 部分允许 | ✅ 需要 | GLB, GLTF, USDZ |
-| Mixamo | https://www.mixamo.com | Adobe FAQ | ✅ 允许 | ✅ 需要Adobe ID | FBX, DAE |
-| Blender | https://www.blender.org | CC0 / CC BY（逐项） | ✅ 允许 | ❌ 不需要 | BLEND, GLB, GLTF |
+| 指标 | 数量 |
+|------|------|
+| 已验证就绪 ready | 8 |
+| 损坏 broken | 0 |
+| 需账号认证 blocked | 2 |
 
-## 已选测试候选资产（12个）
+验证器逐个检查 gltf 的 buffers/images uri 引用是否全部落地，并校验文件头魔数。文件存在 != 文件可用，这是实际踩坑后确立的标准。
 
-### 1. Poly Haven - Arm Chair 01 (家具)
-- **来源**: https://polyhaven.com/a/arm_chair_01
-- **授权**: CC0（公共领域，可自由商用，无需署名）
-- **资源类型**: 维多利亚时代复古扶手椅，PBR材质
-- **下载格式**: GLTF, BLEND, FBX, USD
-- **商业使用**: ✅ 允许
-- **需署名**: ❌ 不需要
-- **多边形数**: 5,626 | **最大分辨率**: 4096x4096
-- **下载状态**: ✅ 已下载 (GLTF + 4张PBR贴图)
+## 如何重建资产库
 
-### 2. Poly Haven - Jacaranda Tree (自然环境)
-- **来源**: https://polyhaven.com/a/jacaranda_tree
-- **授权**: CC0
-- **资源类型**: 蓝花楹树，PBR材质
-- **下载格式**: GLTF
-- **商业使用**: ✅ 允许
-- **需署名**: ❌ 不需要
-- **多边形数**: 含8张PBR贴图
-- **下载状态**: ✅ 已下载 (GLTF)
+```bash
+python tools/sync_assets.py verify          # 验证当前状态
+python tools/sync_assets.py sync            # 下载所有缺失资产(断点续传)
+python tools/sync_assets.py sync jacaranda_tree  # 只同步单个
+```
 
-### 3. Poly Haven - Flood Lights (道具/灯具)
-- **来源**: https://polyhaven.com/a/flood_lights
-- **授权**: CC0
-- **资源类型**: 泛光灯，PBR材质
-- **下载格式**: GLTF
-- **商业使用**: ✅ 允许
-- **需署名**: ❌ 不需要
-- **下载状态**: ✅ 已下载 (GLTF, 110KB)
+设计说明: 大型二进制(208MB网格/50MB .blend)不纳入 Git(单文件100MB限制)。仓库保存清单+脚本，clone 后一条命令重建完整资产库。
 
-### 4. Poly Haven - Metal Office Desk (家具)
-- **来源**: https://polyhaven.com/a/metal_office_desk
-- **授权**: CC0
-- **资源类型**: 金属办公桌，PBR材质
-- **下载格式**: GLTF
-- **商业使用**: ✅ 允许
-- **需署名**: ❌ 不需要
-- **下载状态**: ✅ 已下载 (GLTF, 13KB)
+## 已就绪资产(8个)
 
-### 5. Poly Haven - Grass Medium 01 (自然环境)
-- **来源**: https://polyhaven.com/a/grass_medium_01
-- **授权**: CC0
-- **资源类型**: 草地，PBR材质
-- **下载格式**: GLTF
-- **商业使用**: ✅ 允许
-- **需署名**: ❌ 不需要
-- **下载状态**: ✅ 已下载 (GLTF, 27KB)
+| 资产 | 类别 | 来源 | 格式 | 授权 | 验证 |
+|------|------|------|------|------|------|
+| ArmChair_01 扶手椅 | furniture | Poly Haven | GLTF-2K+4贴图 | CC0 | OK 5文件 |
+| metal_office_desk 办公桌 | furniture | Poly Haven | GLTF-2K | CC0 | OK 5文件 |
+| flood_lights 泛光灯 | props | Poly Haven | GLTF-2K | CC0 | OK 9文件 |
+| grass_medium_01 草地 | environments | Poly Haven | GLTF-2K | CC0 | OK 5文件 |
+| jacaranda_tree 蓝花楹树 | environments | Poly Haven | GLTF-2K | CC0 | OK 11文件 |
+| concrete_floor_01 | materials | Poly Haven | JPG-2K | CC0 | OK 2.8MB |
+| aarfontein_dawn HDRI | hdr | Poly Haven | HDR-2K | CC0 | OK 6.0MB |
+| human-base-meshes-v1.4.1 | characters | Blender | zstd .blend | CC0/CC BY | OK 47.1MB |
 
-### 6. Poly Haven - Concrete Floor 01 (材质)
-- **来源**: https://polyhaven.com/a/concrete_floor_01
-- **授权**: CC0
-- **资源类型**: 混凝土地板PBR材质
-- **下载格式**: JPG, PNG, EXR (多分辨率)
-- **商业使用**: ✅ 允许
-- **需署名**: ❌ 不需要
-- **下载状态**: ✅ 已下载 (2K Diffuse JPG, 2.97MB)
+Poly Haven 模型来源: https://polyhaven.com/a/{asset_id}，授权 CC0 1.0(可自由商用/无需署名)，结构为 .gltf + .bin + textures/，依赖链完整。
 
-### 7. Poly Haven - Aarfontein Dawn (HDRI)
-- **来源**: https://polyhaven.com/a/aarfontein_dawn
-- **授权**: CC0
-- **资源类型**: HDRI环境照明贴图
-- **下载格式**: HDR, EXR (多分辨率)
-- **商业使用**: ✅ 允许
-- **需署名**: ❌ 不需要
-- **下载状态**: ✅ 已下载 (2K HDR, 6.3MB)
+human-base-meshes: Blender 官方人体基础网格包，26个网格+缩略图。.blend 采用 zstd 压缩(28 B5 2F FD 魔数，解压后为 BLENDER)，Blender 3.0+ 默认格式，可直接打开。来源: https://www.blender.org/download/demo/asset-bundles/human-base-meshes/
 
-### 8. Quaternius - Ultimate Platformer Pack
-- **来源**: https://quaternius.itch.io/ultimate-platformer-pack
-- **授权**: CC0（旧版）/ QAL v1.0（新版）
-- **资源类型**: 角色、敌人、模块化平台、自然资产、道具
-- **下载格式**: FBX, OBJ, GLTF, BLEND
-- **商业使用**: ✅ 允许
-- **需署名**: ❌ 不需要
-- **下载状态**: ❌ 下载失败 (itch.io限流，需浏览器手动下载)
+## 需账号认证的资产(2个)
 
-### 9. Mixamo - 角色和动画
-- **来源**: https://www.mixamo.com
-- **授权**: Adobe FAQ - 免费用于个人、商业和非营利项目
-- **资源类型**: 预绑定角色、动画库
-- **下载格式**: FBX, DAE
-- **商业使用**: ✅ 允许
-- **需署名**: ❌ 不需要
-- **下载状态**: ⏸ 需用户Adobe ID登录
+用户原始指令要求: 遇到需密码/验证码的步骤，暂停由本人完成。因此未自动下载。
 
-### 10. Sketchfab - Free Layered Cliffs
-- **来源**: https://sketchfab.com/3d-models/free-layered-cliffs-eda6c468f54b421ca300db6fd717c66c
-- **授权**: CC BY
-- **资源类型**: 悬崖地形模块
-- **下载格式**: GLB, GLTF
-- **商业使用**: ✅ 允许
-- **需署名**: ✅ 需要（SimplePolygon）
-- **下载状态**: ⏸ 需用户Sketchfab账号
+| 资产 | 来源 | 授权 | 阻碍 | 需要操作 |
+|------|------|------|------|---------|
+| Free Layered Cliffs | Sketchfab | CC BY(署名 SimplePolygon) | 下载API返回401 | 本人登录 Sketchfab |
+| 角色与动画库 | Mixamo | Adobe FAQ | 需 Adobe ID | 本人登录 Adobe ID |
 
-### 11. Blender - Human Base Meshes v1.4.1
-- **来源**: https://www.blender.org/download/demo/asset-bundles/human-base-meshes/
-- **授权**: CC0
-- **资源类型**: 人体基础网格
-- **下载格式**: BLEND (ZIP包)
-- **商业使用**: ✅ 允许
-- **需署名**: ❌ 不需要
-- **下载状态**: ❌ 下载失败 (403禁止，需浏览器下载)
+技术记录: sketchfab download API -> HTTP 401 Authentication credentials were not provided；浏览器模型页无登录态。
 
-### 12. ambientCG - PBR材质
-- **来源**: https://ambientcg.com
-- **授权**: CC0
-- **资源类型**: PBR材质、地形、HDRI
-- **下载格式**: 多格式
-- **商业使用**: ✅ 允许
-- **需署名**: ❌ 不需要
-- **下载状态**: ❌ 待下载
+## 格式验证结果
 
-## 下载状态汇总
+| 格式 | 文件头 | 状态 |
+|------|--------|------|
+| GLTF | 7B 0A 20 20 (JSON) | OK Three.js可加载 |
+| HDR | #?RADIANCE | OK |
+| JPG | FF D8 FF E0 | OK |
+| .blend | 28 B5 2F FD (zstd) | OK 解压后BLENDER |
+| 伪装HTML | 3C 21 44 4F | 已拒绝并清除 |
 
-| # | 资产名称 | 来源 | 下载状态 | 文件格式 | 文件大小 | 授权 |
-|---|---------|------|---------|---------|---------|------|
-| 1 | Arm Chair 01 | Poly Haven | ✅ 已下载 | GLTF + 4贴图 | 2.6KB + 2.6MB | CC0 |
-| 2 | Jacaranda Tree | Poly Haven | ✅ 已下载 | GLTF | 9.5KB | CC0 |
-| 3 | Flood Lights | Poly Haven | ✅ 已下载 | GLTF | 110KB | CC0 |
-| 4 | Metal Office Desk | Poly Haven | ✅ 已下载 | GLTF | 13KB | CC0 |
-| 5 | Grass Medium 01 | Poly Haven | ✅ 已下载 | GLTF | 27KB | CC0 |
-| 6 | Concrete Floor 01 | Poly Haven | ✅ 已下载 | JPG | 2.97MB | CC0 |
-| 7 | Aarfontein Dawn HDRI | Poly Haven | ✅ 已下载 | HDR | 6.3MB | CC0 |
-| 8 | Ultimate Platformer | Quaternius | ❌ 失败 | - | - | QAL/CC0 |
-| 9 | Mixamo Characters | Mixamo | ⏸ 需登录 | - | - | Adobe FAQ |
-| 10 | Layered Cliffs | Sketchfab | ⏸ 需登录 | - | - | CC BY |
-| 11 | Human Base Meshes | Blender | ❌ 失败 | - | - | CC0 |
-| 12 | ambientCG Materials | ambientCG | ❌ 待下载 | - | - | CC0 |
+## 性能注意
 
-## Poly Haven API 下载方法
+jacaranda_tree: 208MB 高精度扫描网格，2K/1K 网格数据相同。Web 部署前需减面/转 Draco/换低模。
 
-Poly Haven 提供了公开API，可直接获取下载URL：
+## Poly Haven API 方法
 
-1. **获取资产列表**: `https://api.polyhaven.com/assets?t=models`
-2. **获取下载链接**: `https://api.polyhaven.com/files/{asset_id}`
-3. **直接下载**: `https://dl.polyhaven.org/file/ph-assets/Models/{format}/{resolution}/{name}/{name}_{resolution}.{ext}`
+1. 资产列表: https://api.polyhaven.com/assets?t=models
+2. 文件清单: https://api.polyhaven.com/files/{asset_id} (返回完整依赖URL)
+3. CDN: https://dl.polyhaven.org/file/ph-assets/...
 
-示例：
-- GLTF: `https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/ArmChair_01/ArmChair_01_2k.gltf`
-- HDRI: `https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/aarfontein_dawn_2k.hdr`
-- 贴图: `https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_01/concrete_floor_01_diff_2k.jpg`
-
-## 导入格式验证结果
-
-| 格式 | 文件头验证 | 状态 | 备注 |
-|------|----------|------|------|
-| GLTF | `7B 0A 20 20` (JSON) | ✅ 正确 | Three.js可直接加载 |
-| HDR | `#?RADIANCE` | ✅ 正确 | HDR环境照明可用 |
-| JPG | `FF D8 FF E0` | ✅ 正确 | PBR贴图正常 |
-
-## 需要用户操作的项目
-
-以下资产需要用户亲自登录或操作：
-
-1. **Mixamo** - 需Adobe ID登录后下载角色和动画
-2. **Sketchfab** - 需Sketchfab账号登录后下载模型
-3. **Quaternius** - itch.io限流，建议浏览器手动下载
-4. **Blender Human Base Meshes** - 官方CDN限制，建议浏览器下载
+关键: 不要手工拼接下载URL(曾返回HTML 404伪装成.blend)，始终从 /files/{id} API 读取真实URL。
