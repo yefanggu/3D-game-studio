@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "updated": "2026-12-12",
+  "description": "3D-Game-Studio 资产库单一事实源。运行 tools/sync_assets.py 可重建全部资产。",
+  "project_root": "public/assets",
+  "sources": {
+    "polyhaven": {
+      "api": "https://api.polyhaven.com",
+      "cdn": "https://dl.polyhaven.org",
+      "license": "CC0 1.0",
+      "commercial": true,
+      "attribution": false,
+      "auth_required": false
+    },
+    "blender": {
+      "cdn": "https://download.blender.org/demo",
+      "license": "CC0 / CC BY (逐项)",
+      "commercial": true,
+      "auth_required": false
+    },
+    "sketchfab": {
+      "api": "https://api.sketchfab.com/v3",
+      "license": "逐项 (CC0/CC BY/CC BY-NC...)",
+      "commercial": "部分",
+      "auth_required": true,
+      "note": "下载 API 返回 401，必须登录。需要用户本人认证。"
+    },
+    "mixamo": {
+      "license": "Adobe FAQ 免费条款",
+      "commercial": true,
+      "auth_required": true,
+      "note": "需 Adobe ID 登录。"
+    }
+  },
+  "assets": [
+    {"id": "ArmChair_01", "type": "model", "category": "furniture", "source": "polyhaven", "format": "gltf-2k", "license": "CC0", "polycount": 5626, "status": "ready", "url": "https://polyhaven.com/a/arm_chair_01"},
+    {"id": "metal_office_desk", "type": "model", "category": "furniture", "source": "polyhaven", "format": "gltf-2k", "license": "CC0", "status": "ready", "url": "https://polyhaven.com/a/metal_office_desk"},
+    {"id": "flood_lights", "type": "model", "category": "props", "source": "polyhaven", "format": "gltf-2k", "license": "CC0", "status": "ready", "url": "https://polyhaven.com/a/flood_lights"},
+    {"id": "grass_medium_01", "type": "model", "category": "environments", "source": "polyhaven", "format": "gltf-2k", "license": "CC0", "status": "ready", "url": "https://polyhaven.com/a/grass_medium_01"},
+    {"id": "jacaranda_tree", "type": "model", "category": "environments", "source": "polyhaven", "format": "gltf-2k", "license": "CC0", "status": "ready", "size_mb": 208, "note": "高精度扫描网格，2K/1K 网格数据相同。Web 部署前需减面或转 Draco。", "url": "https://polyhaven.com/a/jacaranda_tree"},
+    {"id": "concrete_floor_01", "type": "texture", "category": "materials", "source": "polyhaven", "format": "jpg-2k-diffuse", "license": "CC0", "status": "ready", "url": "https://polyhaven.com/a/concrete_floor_01"},
+    {"id": "aarfontein_dawn", "type": "hdri", "category": "hdr", "source": "polyhaven", "format": "hdr-2k", "license": "CC0", "status": "ready", "url": "https://polyhaven.com/a/aarfontein_dawn"},
+    {"id": "human-base-meshes-v1.4.1", "type": "blend-bundle", "category": "characters", "source": "blender", "format": "blend-zip", "license": "CC0/CC BY", "status": "ready", "size_mb": 50.6, "note": "Blender 官方人体基础网格包，26 个网格 + 缩略图。zstd 压缩 .blend，需 Blender 打开。", "url": "https://www.blender.org/download/demo/asset-bundles/human-base-meshes/"},
+    {"id": "free-layered-cliffs", "type": "model", "category": "environments", "source": "sketchfab", "format": "glb", "license": "CC BY", "author": "SimplePolygon", "attribution": "3D Assets by SimplePolygon", "status": "blocked-auth", "url": "https://sketchfab.com/3d-models/free-layered-cliffs-eda6c468f54b421ca300db6fd717c66c"},
+    {"id": "mixamo-characters", "type": "character-animation", "category": "characters", "source": "mixamo", "format": "fbx", "license": "Adobe FAQ", "status": "blocked-auth", "url": "https://www.mixamo.com"}
+  ]
+}
